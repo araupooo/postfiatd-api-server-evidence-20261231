@@ -1,0 +1,31 @@
+pinned_commit=0085a1ff885d6a446369cf73a4430f75af22be55
+PASS dispatch_account_tx got='doAccountTx' want='doAccountTx'
+PASS dispatch_ledger got='doLedger' want='doLedger'
+PASS dispatch_unknown got='rpcUNKNOWN_COMMAND' want='rpcUNKNOWN_COMMAND'
+PASS dispatch_empty got='rpcUNKNOWN_COMMAND' want='rpcUNKNOWN_COMMAND'
+PASS dispatch_case_sensitive got='rpcUNKNOWN_COMMAND' want='rpcUNKNOWN_COMMAND'
+PASS marker_roundtrip_0_0 got=(0, 0) want=(0, 0)
+PASS marker_roundtrip_100_5 got=(100, 5) want=(100, 5)
+PASS marker_roundtrip_4294967295_999 got=(4294967295, 999) want=(4294967295, 999)
+PASS page_first_chunk got=[0, 1, 2, 3] want=[0, 1, 2, 3]
+PASS page_first_next_marker got=4 want=4
+PASS page_second_chunk got=[4, 5, 6, 7] want=[4, 5, 6, 7]
+PASS page_last_chunk got=[8, 9] want=[8, 9]
+PASS page_last_no_marker got=None want=None
+PASS page_exact_fit_no_marker got=([1, 2], None) want=([1, 2], None)
+PASS page_empty got=([], None) want=([], None)
+PASS limit_default got=200 want=200
+PASS limit_zero_invalid got=None want=None
+PASS limit_negative_invalid got=None want=None
+PASS limit_within got=50 want=50
+PASS limit_clamped_to_max got=400 want=400
+PASS range_equal_valid got=True want=True
+PASS range_inverted_invalid got=False want=False
+PASS range_missing_invalid got=False want=False
+PASS error_missing_account got='rpcACT_MALFORMED' want='rpcACT_MALFORMED'
+PASS error_bad_ledger got='rpcLGR_NOT_FOUND' want='rpcLGR_NOT_FOUND'
+PASS subscription_type got='ledgerClosed' want='ledgerClosed'
+PASS subscription_hash_len got=64 want=64
+cases=27 passed=27 failed=0
+results_sha256=eff0466b54aa5797b78c04d7a8f445301469cdf809e2d26f4f0456703475bec5
+HARNESS OK
